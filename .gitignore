@@ -5,3 +5,9 @@ build/
 */build/
 *.iml
 .DS_Store
+
+# Android signing secrets
+*.jks
+*.keystore
+keystore.properties
+signing.properties

@@ -16,12 +16,34 @@ android {
         versionName = "0.1.0"
     }
 
-    buildFeatures { compose = true }
+    signingConfigs {
+        create("release") {
+            storeFile = file(System.getenv("SIGNING_KEY_PATH") ?: "viral-ai-upload.jks")
+            storePassword = System.getenv("SIGNING_STORE_PASSWORD") ?: ""
+            keyAlias = "viralai"
+            keyPassword = System.getenv("SIGNING_STORE_PASSWORD") ?: ""
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+        }
+    }
+
+    buildFeatures {
+        compose = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
 }
 
 dependencies {
